@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>EMI Calculator</h2>
+    <p>Calculate Your Monthly Loan EMI</p>
+
+    <label>Loan Amount (₹)</label>
+    <input type="number" id="amount" placeholder="Enter loan amount">
+
+    <label>Interest Rate (% per year)</label>
+    <input type="number" id="rate" placeholder="Enter interest rate">
+
+    <label>Loan Tenure (Years)</label>
+    <input type="number" id="years" placeholder="Enter years">
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+    <button class="reset" onclick="resetCalculator()">Reset</button>
+
+    <div class="result" id="result">
+        <h3>Loan Details</h3>
+
+        <p>Monthly EMI: ₹<span id="emi"></span></p>
+        <p>Total Interest: ₹<span id="interest"></span></p>
+        <p>Total Payment: ₹<span id="total"></span></p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.container > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5145bd;
+}
+
+.reset {
+    background: #e74c3c;
+}
+
+.reset:hover {
+    background: #c0392b;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f3f4ff;
+    border-radius: 10px;
+}
+
+.result h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #5145bd;
+}
+
+.result p {
+    margin: 12px 0;
+    color: #333;
+    font-weight: bold;
+}
+
+</style>
+<script>
+
+function calculateEMI() {
+
+    // Get input values
+    let amount = Number(document.getElementById("amount").value);
+    let rate = Number(document.getElementById("rate").value);
+    let years = Number(document.getElementById("years").value);
+
+    // Check input
+    if (amount <= 0 || rate < 0 || years <= 0 ||
+        document.getElementById("amount").value === "" ||
+        document.getElementById("rate").value === "" ||
+        document.getElementById("years").value === "") {
+
+        alert("Please enter valid loan details!");
+        return;
+    }
+
+    // Calculate monthly interest rate
+    let monthlyRate = rate / 12 / 100;
+
+    // Calculate total months
+    let months = years * 12;
+
+    // Calculate EMI
+    let emi;
+
+    if (monthlyRate === 0) {
+        emi = amount / months;
+    } else {
+        emi = amount * monthlyRate *
+        Math.pow(1 + monthlyRate, months) /
+        (Math.pow(1 + monthlyRate, months) - 1);
+    }
+
+    // Calculate total payment
+    let totalPayment = emi * months;
+
+    // Calculate total interest
+    let totalInterest = totalPayment - amount;
+
+    // Display result
+    document.getElementById("emi").innerText =
+        emi.toFixed(2);
+
+    document.getElementById("interest").innerText =
+        totalInterest.toFixed(2);
+
+    document.getElementById("total").innerText =
+        totalPayment.toFixed(2);
+
+    document.getElementById("result").style.display = "block";
+}
+
+
+// Reset calculator
+function resetCalculator() {
+
+    document.getElementById("amount").value = "";
+    document.getElementById("rate").value = "";
+    document.getElementById("years").value = "";
+
+    document.getElementById("result").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
